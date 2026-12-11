@@ -225,9 +225,156 @@ void pattern15(int n)
     cout << endl;
   }
 }
+void pattern16(int n)
+{
+  for (int i = 0; i < n; i++)
+  {
+    for (int j = 0; j <= i; j++)
+    {
+      char ch = 'A' + i;
+      cout << ch;
+    }
+    cout << endl;
+  }
+}
+void pattern17(int n)
+{
+  for (int i = 0; i < n; i++)
+  {
+    for (int j = 0; j < n - i - 1; j++)
+    {
+      cout << " ";
+    }
+    char ch = 'A';
+    int breakpoint = i;
+    for (int j = 0; j <= 2 * i; j++)
+    {
+      cout << ch;
+      if (j < breakpoint)
+        ch++;
+      else
+        ch--;
+    }
+    for (int j = 0; j < n - i - 1; j++)
+    {
+      cout << " ";
+    }
+    cout << endl;
+  }
+}
+void pattern18(int n)
+{
+  for (int i = 0; i < n; i++)
+  {
+    for (char ch = 'D' - i; ch <= 'D'; ch++)
+    {
+      cout << ch;
+    }
+    cout << endl;
+  }
+}
+void pattern19(int n)
+{
+  int iniS = 0;
+  for (int i = 0; i < n; i++)
+  {
+    for (int j = 0; j < n - i; j++)
+    {
+      cout << "*";
+    }
+    for (int j = 0; j < iniS; j++)
+    {
+      cout << " ";
+    }
+    for (int j = 0; j < n - i; j++)
+    {
+      cout << "*";
+    }
+    cout << endl;
+    iniS += 2;
+  }
+  iniS = 2 * n - 2;
+  for (int i = 0; i < n; i++)
+  {
+    for (int j = 0; j <= i; j++)
+    {
+      cout << "*";
+    }
+    for (int j = 0; j < iniS; j++)
+    {
+      cout << " ";
+    }
+    for (int j = 0; j <= i; j++)
+    {
+      cout << "*";
+    }
+    cout << endl;
+    iniS -= 2;
+  }
+}
+void pattern20(int n)
+{
+  int space = 2 * (n - 1);
+  for (int i = 0; i < 2 * n - 1; i++)
+  {
+    int stars = i;
+    if (i >= n)
+      stars = 2 * n - i - 2;
+    for (int j = 0; j <= stars; j++)
+    {
+      cout << "*";
+    }
+    for (int j = 0; j < space; j++)
+    {
+      cout << " ";
+    }
+    for (int j = 0; j <= stars; j++)
+    {
+      cout << "*";
+    }
+    cout << endl;
+    if (i < n - 1)
+      space -= 2;
+    else
+      space += 2;
+  }
+}
+void pattern21(int n)
+{
+  for (int i = 0; i < n; i++)
+  {
+    for (int j = 0; j < n; j++)
+    {
+      if (i == 0 || i == n - 1 || j == 0 || j == n - 1)
+      {
+        cout << "*";
+      }
+      else
+      {
+        cout << " ";
+      }
+    }
+    cout << endl;
+  }
+}
+void pattern22(int n)
+{
+  for (int i = 0; i < 2 * n - 1; i++)
+  {
+    for (int j = 0; j < 2 * n - 1; j++)
+    {
+      int top = i;
+      int left = j;
+      int right = 2 * n - j - 2;
+      int bottom = 2 * n - i - 2;
+      cout << (n - min(min(top, bottom), min(left, right)));
+    }
+    cout << endl;
+  }
+}
 int main()
 {
   int n;
   cin >> n;
-  pattern15(n);
+  pattern22(n);
 }
